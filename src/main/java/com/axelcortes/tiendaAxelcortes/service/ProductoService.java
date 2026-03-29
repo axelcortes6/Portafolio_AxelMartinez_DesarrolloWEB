@@ -53,7 +53,6 @@ public class ProductoService {
         producto = productoRepository.save(producto);
         if (!imagenFile.isEmpty()) { 
             try {
-                // CORREGIDO: Ahora las fotos se guardan en la carpeta "producto" en Firebase
                 String rutaImagen = firebaseStorageService.uploadImage(
                         imagenFile, "producto", 
                         producto.getIdProducto());
@@ -74,5 +73,21 @@ public class ProductoService {
         } catch (DataIntegrityViolationException e) {
             throw new IllegalStateException("No se puede eliminar el producto. Tiene datos asociados.", e);
         }
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaDerivada(double precioInf, double precioSup) {
+        return productoRepository.findByPrecioBetweenOrderByPrecioAsc(precioInf, precioSup);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaJPQL(double precioInf, double precioSup) {
+        return productoRepository.consultaJPQL(precioInf, precioSup);
+    }
+
+    
+    @Transactional(readOnly = true)
+    public List<Producto> consultaSQL(double precioInf, double precioSup) {
+        return productoRepository.consultaSQL(precioInf, precioSup);
     }
 }
