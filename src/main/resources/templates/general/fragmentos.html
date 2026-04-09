@@ -67,20 +67,21 @@
                         </ul>
                         
                         <ul class="navbar-nav" sec:authorize="isAuthenticated()">
-                            <li class="nav-item px-2">
-                                <span class="nav-link text-dark">
-                                    <i class="fas fa-user"></i> <span sec:authentication="name">Usuario</span>
-                                </span>
+                            <li class="nav-item my-auto">
+                                <a class="nav-link">
+                                    <img th:src="@{${session.imagenUsuario}}" alt="your image" height="40" class="rounded-circle"/>
+                                    <span sec:authentication="name" class="ms-1"></span>
+                                </a>
                             </li>
-                            <li class="nav-item px-2">
-                                <form method="POST" th:action="@{/logout}">
-                                    <button class="nav-link text-dark bg-transparent border-0" type="submit">
-                                        <i class="fas fa-sign-out-alt"></i> Logout
+                            <li class="nav-item my-auto">
+                                <form method="post" th:action="@{/logout}">
+                                    <button class="btn nav-link" type="submit">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span class="ms-1">Logout</span>
                                     </button>
                                 </form>
                             </li>
                         </ul>
-                        
                         <div id="resultBlock">
                         </div>
                     </div>
